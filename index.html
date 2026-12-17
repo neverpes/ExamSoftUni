@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LeadPredictor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <aside class="settings">
+        <h1 class="brand"><span class="brand-icon" aria-hidden="true"></span><span class="brand-name"><strong>Lead</strong>Predictor</span></h1>
+
+        <form class="panel fields" id="campaign-settings">
+          <div class="field">
+            <label for="language" data-label="language">Language</label>
+            <div class="select-control language-control">
+              <span class="flag" id="language-flag" data-language="en" aria-hidden="true"></span>
+              <select id="language">
+                <option value="en" lang="en">English</option>
+                <option value="de" lang="de">Deutsch</option>
+                <option value="bg" lang="bg">Български</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency" data-label="currency">Currency</label>
+            <div class="select-control">
+              <select id="currency">
+                <option value="USD">$ US Dollar</option>
+                <option value="EUR">€ Euro</option>
+                <option value="GBP">£ British Pound</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field start-date">
+            <label for="campaign-start" data-label="start">Campaign Start</label>
+            <div class="date-control">
+              <input type="date" id="campaign-start" value="2026-05-08" required>
+              <span class="date-text" id="start-text" aria-hidden="true">08-May-2026</span>
+              <span class="calendar-icon" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="field end-date">
+            <label for="campaign-end" data-label="end">Campaign End</label>
+            <div class="date-control">
+              <input type="date" id="campaign-end" value="2026-11-04" required>
+              <span class="date-text" id="end-text" aria-hidden="true">04-Nov-2026</span>
+              <span class="calendar-icon" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="field revenue-field">
+            <label for="revenue" data-label="revenue">Total Revenue</label>
+            <div class="money-control">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input type="number" id="revenue" value="10000" min="0" step="any" required>
+            </div>
+          </div>
+
+          <div class="field order-field">
+            <label for="order-value" data-label="order">Avg. Order Value</label>
+            <div class="money-control">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input type="number" id="order-value" value="1000" min="0" step="any" required>
+            </div>
+          </div>
+          <p class="field-message" id="amount-message" role="status" hidden></p>
+        </form>
+      </aside>
+
+      <section class="panel overview" aria-label="Campaign forecast" data-aria-label="forecast">
+        <div class="chart" id="chart" role="group" aria-label="Monthly campaign targets" data-aria-label="chart">
+          <span class="axis-title" data-label="months" aria-hidden="true">Months</span>
+          <div class="chart-plot" id="chart-plot">
+            <div class="chart-ticks" id="chart-ticks" aria-hidden="true"></div>
+            <div class="chart-rows" id="chart-rows"></div>
+            <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true" hidden></div>
+          </div>
+          <p class="chart-message" id="chart-message" role="status" hidden></p>
+        </div>
+
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <article class="result result-prospects">
+            <div class="result-heading">
+              <span class="result-icon folder-icon" aria-hidden="true"></span>
+              <h2 data-label="prospects">Prospects</h2>
+              <span class="result-percent" id="prospects-percent">100%</span>
+            </div>
+            <div class="result-total" id="prospects-total">125</div>
+            <div class="result-progress" aria-hidden="true"><span id="prospects-progress" style="width: 100%"></span></div>
+          </article>
+
+          <article class="result result-leads">
+            <div class="result-heading">
+              <span class="result-icon person-icon" aria-hidden="true"></span>
+              <h2 data-label="leads">Leads</h2>
+              <span class="result-percent" id="leads-percent">20%</span>
+            </div>
+            <div class="result-total" id="leads-total">25</div>
+            <div class="result-progress" aria-hidden="true"><span id="leads-progress" style="width: 20%"></span></div>
+          </article>
+
+          <article class="result result-customers">
+            <div class="result-heading">
+              <span class="result-icon trophy-icon" aria-hidden="true"></span>
+              <h2 data-label="customers">Customers</h2>
+              <span class="result-percent" id="customers-percent">8%</span>
+            </div>
+            <div class="result-total" id="customers-total">10</div>
+            <div class="result-progress" aria-hidden="true"><span id="customers-progress" style="width: 8%"></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rates" aria-label="Response rates" data-aria-label="rates">
+        <div class="rate">
+          <label for="lead-rate" data-label="leadRate">Lead Response Rate</label>
+          <div class="range-control" style="--rate: 40%">
+            <input id="lead-rate" type="range" min="0" max="100" step="0.01" value="40">
+          </div>
+          <output for="lead-rate" id="lead-rate-value">40.00%</output>
+        </div>
+        <div class="rate">
+          <label for="prospect-rate" data-label="prospectRate">Prospect Response Rate</label>
+          <div class="range-control" style="--rate: 20%">
+            <input id="prospect-rate" type="range" min="0" max="100" step="0.01" value="20">
+          </div>
+          <output for="prospect-rate" id="prospect-rate-value">20.00%</output>
+        </div>
+        <p class="field-message" id="rate-message" role="status" hidden></p>
+      </section>
+    </main>
+  </body>
+</html>
