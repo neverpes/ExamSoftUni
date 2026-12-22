@@ -50,20 +50,26 @@ input, select { min-width: 0; }
   box-shadow: 0 7px 16px #0e16271f, inset 0 0 0 1px #ffffff03;
 }
 
-.settings { grid-area: settings; display: flex; flex-direction: column; min-width: 0; }
+.settings { grid-area: settings; display: flex; flex-direction: column; container-type: inline-size; min-width: 0; }
 .brand {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   margin: 0 0 18px 2px;
-  height: 34px;
+  min-height: 34px;
   color: #c7d0de;
-  font: 400 clamp(24px, 2.5vw, 32px)/1 "Segoe UI", Arial, sans-serif;
+  font: 400 clamp(24px, min(2.5vw, 10.5cqi), 32px)/1 "Segoe UI", Arial, sans-serif;
   letter-spacing: .3px;
   white-space: nowrap;
 }
 
 .brand-name { transform: translateY(1px) scaleX(1.095); transform-origin: left center; }
+.brand:lang(bg) {
+  font-size: clamp(20px, 1.75vw, 26px);
+  line-height: 1.15;
+  white-space: normal;
+}
+.brand:lang(bg) .brand-name { min-width: 0; transform: none; overflow-wrap: anywhere; }
 .brand strong { color: #536376; font-weight: 750; }
 .brand-icon {
   display: grid;

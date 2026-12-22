@@ -1,5 +1,6 @@
 const translations = {
   en: {
+    brandFirst: "Lead", brandLast: "Predictor",
     language: "Language", currency: "Currency", start: "Campaign Start", end: "Campaign End",
     revenue: "Total Revenue", order: "Avg. Order Value", leadRate: "Lead Response Rate",
     prospectRate: "Prospect Response Rate", prospects: "Prospects", leads: "Leads", customers: "Customers",
@@ -12,6 +13,7 @@ const translations = {
     currencies: { USD: "US Dollar", EUR: "Euro", GBP: "British Pound" },
   },
   de: {
+    brandFirst: "Lead", brandLast: "Predictor",
     language: "Sprache", currency: "Währung", start: "Kampagnenstart", end: "Kampagnenende",
     revenue: "Gesamtumsatz", order: "Ø Bestellwert", leadRate: "Lead-Antwortrate",
     prospectRate: "Interessenten-Antwortrate", prospects: "Interessenten", leads: "Leads", customers: "Kunden",
@@ -24,6 +26,7 @@ const translations = {
     currencies: { USD: "US-Dollar", EUR: "Euro", GBP: "Britisches Pfund" },
   },
   bg: {
+    brandFirst: "Клиентски", brandLast: " прогнозатор",
     language: "Език", currency: "Валута", start: "Начало на кампанията", end: "Край на кампанията",
     revenue: "Общ приход", order: "Средна стойност на поръчка", leadRate: "Процент отговори от лийдове",
     prospectRate: "Процент отговори от контакти", prospects: "Контакти", leads: "Лийдове", customers: "Клиенти",
@@ -36,6 +39,7 @@ const translations = {
     currencies: { USD: "Щатски долар", EUR: "Евро", GBP: "Британска лира" },
   },
   tr: {
+    brandFirst: "Lead", brandLast: "Predictor",
     language: "Dil", currency: "Para Birimi", start: "Kampanya Başlangıcı", end: "Kampanya Bitişi",
     revenue: "Toplam Gelir", order: "Ort. Sipariş Değeri", leadRate: "Müşteri Adayı Yanıt Oranı",
     prospectRate: "Potansiyel Müşteri Yanıt Oranı", prospects: "Potansiyel Müşteriler", leads: "Müşteri Adayları", customers: "Müşteriler",
@@ -85,6 +89,7 @@ function updateLanguage() {
   const locale = language.value;
   labels = translations[locale];
   document.documentElement.lang = locale;
+  document.title = `${labels.brandFirst}${labels.brandLast}`;
   get("language-flag").dataset.language = locale;
   numbers = new Intl.NumberFormat(locale);
   compactNumbers = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
