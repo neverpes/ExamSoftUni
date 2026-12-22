@@ -69,7 +69,7 @@ const resultElements = resultNames.map((name) => ({
   total: get(`${name}-total`), percent: get(`${name}-percent`), progress: get(`${name}-progress`),
 }));
 
-let labels = translations.en;
+let labels = translations[language.value];
 let numbers;
 let compactNumbers;
 let scientificNumbers;
