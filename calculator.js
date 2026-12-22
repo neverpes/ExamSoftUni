@@ -35,6 +35,18 @@ const translations = {
     missing: "Диаграмата ще се обнови, когато целите могат да бъдат изчислени.",
     currencies: { USD: "Щатски долар", EUR: "Евро", GBP: "Британска лира" },
   },
+  tr: {
+    language: "Dil", currency: "Para Birimi", start: "Kampanya Başlangıcı", end: "Kampanya Bitişi",
+    revenue: "Toplam Gelir", order: "Ort. Sipariş Değeri", leadRate: "Müşteri Adayı Yanıt Oranı",
+    prospectRate: "Potansiyel Müşteri Yanıt Oranı", prospects: "Potansiyel Müşteriler", leads: "Müşteri Adayları", customers: "Müşteriler",
+    months: "Aylar", month: "Ay ", person: "kişi", people: "kişi", forecast: "Kampanya tahmini",
+    chart: "Aylık kampanya hedefleri", rates: "Yanıt oranları",
+    amounts: "Sıfır veya daha yüksek bir gelir ve sıfırdan büyük bir sipariş değeri girin.",
+    zeroRate: "Hedefi hesaplamak için %0'dan büyük bir yanıt oranı girin.",
+    dates: "Aylık hedefleri görmek için geçerli bir tarih aralığı girin.",
+    missing: "Gerekli hedefler hesaplanabildiğinde grafik güncellenecektir.",
+    currencies: { USD: "ABD Doları", EUR: "Avro", GBP: "İngiliz Sterlini" },
+  },
 };
 
 const currencySymbols = { USD: "$", EUR: "€", GBP: "£" };

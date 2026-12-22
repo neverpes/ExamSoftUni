@@ -155,6 +155,27 @@ input, select { min-width: 0; }
 
 .flag[data-language="de"] { background: linear-gradient(#141820 33.33%, #d7464d 33.33% 66.67%, #f6c756 66.67%); }
 .flag[data-language="bg"] { background: linear-gradient(#f3f5f7 33.33%, #429e79 33.33% 66.67%, #d64d5d 66.67%); }
+.flag[data-language="tr"] { background: #e30a17; }
+.flag[data-language="tr"]::before {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 67% 50%, #e30a17 0 2.3px, #fff 2.4px);
+}
+.flag[data-language="tr"]::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 9px;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
 
 .date-control input { position: absolute; inset: 0; padding: 0 10px; font-size: 13px; color: transparent; }
 .date-control input:focus-visible { color: #ebeff5; }
